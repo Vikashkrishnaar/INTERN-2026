@@ -1,22 +1,26 @@
-//rafce-react arrow function component export
+import { Route, Routes } from "react-router-dom"
+import About from "./pages/About"
+import Contact from "./pages/Contact"
+import Home from "./pages/Home"
+import ProductDetails from "./pages/ProductDetails"
+import Products from "./pages/Products"
+import Service from "./pages/Service"
+import Navbar from "./components/Navbar"
 
-import Students from "./components/Students"
-import {Button} from '@/components/ui/button'
-import Count from "./hooks/Count"
-const App = () => {
-  let name="test"
-  return (
-    <>
-      <div className="pl-96 text-cyan-300 bg-blue-700 ">App</div>
-      <Count/>
-      <Button variant="destructive">Delete</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="secondary">secondary</Button>
-      <Button variant="ghost">Ghost</Button>
-      <h1>This is {name}</h1>
+const App = () => (
+  <>
+    <Navbar />
+    <main className="mx-auto w-full max-w-6xl px-4 py-6">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/service" element={<Service />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/productDetails/:id" element={<ProductDetails />} />
+      </Routes>
+    </main>
+  </>
+)
 
-      <Students name="user" age={20} />
-    </>
-  )
-}
 export default App
