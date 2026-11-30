@@ -2,6 +2,15 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Local backend
+
+The Express API is in `../Backend`. Run `npm install` and `npm run dev` from that
+directory. Copy `.env.example` to `.env` and set `MONGO_URI` to connect MongoDB;
+without it, the API starts without a database connection.
+
+Run the frontend with `npm run dev` from this directory. Vite proxies `/api`
+requests to the backend at `http://localhost:3000`.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
